@@ -11,14 +11,16 @@ class Nav2NavigateToPose(ActionClientInterface):
     """
     Nodo Action Client coordinato con la classe base per evitare lo spam dei goal.
     """
-    def __init__(self, name="Naviga_Verso_Target"):
+    def __init__(self, name="Naviga_Verso_Posa", pose_key=BlackboardKeys.TARGET_POSE.value):
         super().__init__(name, NavigateToPose, '/navigate_to_pose')
         
+        self.pose_key = pose_key
         self.blackboard = py_trees.blackboard.Client(name=self.name)
-        self.blackboard.register_key(key=BlackboardKeys.TARGET_POSE.value, access=py_trees.common.Access.READ)
+        # Registra la chiave dinamica in lettura
+        self.blackboard.register_key(key=self.pose_key, access=py_trees.common.Access.READ)
 
     def _send_goal(self):
-        target_pose = self.blackboard.get(BlackboardKeys.TARGET_POSE.value)
+        target_pose = self.blackboard.get(self.pose_key)
         
         if target_pose is None:
             self.logger.warning("Nessuna posa target trovata sulla Blackboard!")

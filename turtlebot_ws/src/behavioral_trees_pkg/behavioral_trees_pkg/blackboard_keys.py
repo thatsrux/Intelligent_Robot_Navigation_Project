@@ -17,3 +17,4 @@ class BlackboardKeys(Enum):
     
     # Esplorazione
     EXPLORATION_WAYPOINTS = "exploration_waypoints"
+    CURRENT_EXPLORATION_POSE = "current_exploration_pose"
