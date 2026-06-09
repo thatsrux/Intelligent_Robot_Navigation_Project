@@ -113,7 +113,7 @@ class GraphBuilder(Node):
 
         self.marker_pub.publish(marker_array)
 
-    def save_graph(self, filename="graph.yaml"):
+    def save_graph(self, filename="graph2.yaml"):
         output = {"graph": self.graph}
         with open(filename, 'w') as f:
             yaml.dump(output, f, default_flow_style=False)

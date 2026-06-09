@@ -43,16 +43,15 @@ class Nav2NavigateToPose(ActionClientInterface):
         self._goal_future.add_done_callback(self.goal_response_callback)
 
     def goal_response_callback(self, future):
-        # FIX 1: Salva il goal handle nella variabile membro controllata dalla classe base
         self._goal_handle = future.result()
+        
+        # Se Nav2 rifiuta
         if not self._goal_handle.accepted:
-            self.logger.error("❌ NAV2 HA RIFIUTATO IL GOAL!")
-            self._goal_handle = None  # Reset per permettere un nuovo invio al prossimo ciclo utile
+            self.logger.error("❌ NAV2 HA RIFIUTATO IL GOAL! (In fase di avvio. Riprovo...)")
+            self._goal_rejected = True
             return
 
         self.logger.info("✅ NAV2 HA ACCETTATO IL GOAL!")
-        
-        # FIX 2: Salva il futuro del risultato in self._result_future (atteso dalla classe base)
         self._result_future = self._goal_handle.get_result_async()
         self._result_future.add_done_callback(self.get_result_callback)
 

@@ -10,7 +10,8 @@ class ActionClientInterface(py_trees.behaviour.Behaviour):
         self._action_client = None
         self._goal_handle = None
         self._result_future = None
-        self._goal_sent = False 
+        self._goal_sent = False
+        self._goal_rejected = False
 
     def setup(self, **kwargs):
         self.node = kwargs.get('node')
@@ -18,28 +19,28 @@ class ActionClientInterface(py_trees.behaviour.Behaviour):
         return True
 
     def initialise(self):
-        """Metodo standard di py_trees: viene chiamato prima del primissimo update()"""
         self._goal_handle = None
         self._result_future = None
         self._goal_sent = False
+        self._goal_rejected = False  # <--- Reset a ogni nuovo ciclo
 
     def update(self):
-        # 1. Se non abbiamo ancora inviato il goal in questa iterazione, mandalo
         if not self._goal_sent:
             self._send_goal()
             self._goal_sent = True
             return py_trees.common.Status.RUNNING
 
-        # 2. Se stiamo aspettando che Nav2 accetti il goal
+        # Se Nav2 ha rifiutato, restituisci FAILURE così l'albero ci riprova
+        if self._goal_rejected:
+            return py_trees.common.Status.FAILURE
+
         if not self._result_future:
             return py_trees.common.Status.RUNNING
 
-        # 3. Se Nav2 ha finito il lavoro
         if self._result_future.done():
             return py_trees.common.Status.SUCCESS
         
-        # 4. Il robot sta navigando
         return py_trees.common.Status.RUNNING
 
     def _send_goal(self):
-        raise NotImplementedError("Devi implementare _send_goal nella classe specifica!")
+        raise NotImplementedError()
