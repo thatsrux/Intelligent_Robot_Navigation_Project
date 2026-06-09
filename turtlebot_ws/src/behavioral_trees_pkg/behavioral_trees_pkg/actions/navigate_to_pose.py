@@ -61,5 +61,5 @@ class Nav2NavigateToPose(ActionClientInterface):
         self.logger.info(f"🏁 NAVIGAZIONE CONCLUSA con codice di stato: {status}")
         
         # Resettiamo gli handle a fine corsa per consentire i successivi movimenti dell'albero
-        self._goal_handle = None
-        self._result_future = None
+        #self._goal_handle = None
+        #self._result_future = None

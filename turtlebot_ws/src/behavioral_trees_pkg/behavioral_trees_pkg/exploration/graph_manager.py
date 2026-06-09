@@ -25,9 +25,12 @@ class InitGraphExploration(py_trees.behaviour.Behaviour):
         if self._initialized:
             return py_trees.common.Status.SUCCESS
 
+        if not self.blackboard.exists(BlackboardKeys.ROBOT_POSE.value):
+            self.logger.warning("In attesa del topic /amcl_pose per agganciare il grafo...")
+            return py_trees.common.Status.RUNNING
+
         robot_pose = self.blackboard.get(BlackboardKeys.ROBOT_POSE.value)
         if not robot_pose:
-            self.logger.warning("In attesa della posizione del robot per calcolare l'entry point...")
             return py_trees.common.Status.RUNNING
 
         # 1. Carica il file YAML
@@ -41,9 +44,8 @@ class InitGraphExploration(py_trees.behaviour.Behaviour):
             self.logger.error(f"Errore caricamento Grafo: {e}")
             return py_trees.common.Status.FAILURE
 
-        # 2. Trova il nodo più vicino alla ROBOT_POSE attuale
-        rx = robot_pose.pose.position.x
-        ry = robot_pose.pose.position.y
+        rx = robot_pose.pose.pose.position.x
+        ry = robot_pose.pose.pose.position.y
         
         closest_node_id = None
         min_dist = float('inf')

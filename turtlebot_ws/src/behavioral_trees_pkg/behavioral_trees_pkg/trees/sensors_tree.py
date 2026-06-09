@@ -25,9 +25,17 @@ def build_sensors_tree() -> py_trees.behaviour.Behaviour:
         topic_name="/target_pose_global",
         topic_type=geometry_msgs.msg.PoseStamped,
         qos_profile=py_trees_ros.utilities.qos_profile_unlatched(),
-        # Mappiamo l'intero messaggio alla variabile
         blackboard_variables={BlackboardKeys.TARGET_POSE.value: None} 
     )
+
+    # 3. Ascolta la POSA DEL ROBOT da AMCL (Localizzazione)
+    robot_pose_sync = py_trees_ros.subscribers.ToBlackboard(
+        name="Sync_Posa_Robot",
+        topic_name="/amcl_pose",
+        topic_type=geometry_msgs.msg.PoseWithCovarianceStamped,
+        qos_profile=py_trees_ros.utilities.qos_profile_unlatched(),
+        blackboard_variables={BlackboardKeys.ROBOT_POSE.value: None} 
+    )
     
-    sensors_root.add_children([vision_status_sync, vision_pose_sync])
+    sensors_root.add_children([vision_status_sync, vision_pose_sync, robot_pose_sync])
     return sensors_root
