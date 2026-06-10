@@ -10,7 +10,7 @@ from behavioral_trees_pkg.blackboard_keys import BlackboardKeys
 
 class InitGraphExploration(py_trees.behaviour.Behaviour):
     """Carica il grafo, calcola il nodo più vicino al robot e lo imposta come primo target."""
-    def __init__(self, name="Inizializza_Grafo", filepath="graph2.yaml"):
+    def __init__(self, name="Inizializza_Grafo", filepath="graph.yaml"):
         super().__init__(name)
         self.filepath = filepath
         self.blackboard = py_trees.blackboard.Client(name=self.name)
