@@ -18,6 +18,7 @@ class InitGraphExploration(py_trees.behaviour.Behaviour):
         self.blackboard.register_key(key="graph_data", access=py_trees.common.Access.WRITE)
         self.blackboard.register_key(key="visited_nodes", access=py_trees.common.Access.WRITE)
         self.blackboard.register_key(key="current_graph_node_id", access=py_trees.common.Access.WRITE)
+        self.blackboard.register_key(key="queued_path", access=py_trees.common.Access.WRITE)
         self.blackboard.register_key(key=BlackboardKeys.CURRENT_EXPLORATION_POSE.value, access=py_trees.common.Access.WRITE)
         self._initialized = False
 
@@ -59,6 +60,7 @@ class InitGraphExploration(py_trees.behaviour.Behaviour):
 
         # 3. Imposta il target e salva lo stato
         self.blackboard.set("current_graph_node_id", closest_node_id)
+        self.blackboard.set("queued_path", [])
         self._set_target_pose(graph[closest_node_id])
         self._initialized = True
         
