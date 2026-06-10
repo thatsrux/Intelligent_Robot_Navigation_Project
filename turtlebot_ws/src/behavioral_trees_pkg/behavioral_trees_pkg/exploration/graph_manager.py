@@ -40,6 +40,7 @@ class InitGraphExploration(py_trees.behaviour.Behaviour):
                 graph = data.get('graph', {})
                 self.blackboard.set("graph_data", graph)
                 self.blackboard.set("visited_nodes", set())
+                self.blackboard.set("queued_path", [])
         except Exception as e:
             self.logger.error(f"Errore caricamento Grafo: {e}")
             return py_trees.common.Status.FAILURE
@@ -89,7 +90,12 @@ class GetNextGraphNode(py_trees.behaviour.Behaviour):
         graph = self.blackboard.get("graph_data")
         visited = self.blackboard.get("visited_nodes")
         current_id = self.blackboard.get("current_graph_node_id")
-        queued_path = self.blackboard.get("queued_path") or []
+        
+        # Controllo di sicurezza per le chiavi non inizializzate
+        if self.blackboard.exists("queued_path"):
+            queued_path = self.blackboard.get("queued_path")
+        else:
+            queued_path = []
 
         # Segna il nodo corrente come visitato (siamo appena arrivati qui)
         visited.add(current_id)
