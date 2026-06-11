@@ -48,6 +48,7 @@ class InitGraphExploration(py_trees.behaviour.Behaviour):
             self.logger.error(f"Errore caricamento Grafo: {e}")
             return py_trees.common.Status.FAILURE
 
+        # 2. Trova il nodo più vicino alla ROBOT_POSE attuale
         rx = robot_pose.pose.pose.position.x
         ry = robot_pose.pose.pose.position.y
         
@@ -134,7 +135,7 @@ class GetNextGraphNode(py_trees.behaviour.Behaviour):
             self._update_and_set_target(next_id, graph)
             return py_trees.common.Status.SUCCESS
         
-        # DEAD END: Nessun successore libero. Usa la BFS
+        # Nessun successore libero. Usa la BFS
         self.logger.info(f"Vicolo cieco in {current_id}. Ricerca percorso...")
         path_to_unvisited = self._bfs_find_nearest_unvisited(current_id, graph, visited)
         
