@@ -76,7 +76,7 @@ class GraphBuilder(Node):
             sphere.pose.position.y = data['y']
             sphere.pose.position.z = 0.1
             sphere.pose.orientation.w = 1.0
-            sphere.scale.x, sphere.scale.y, sphere.scale.z = 0.70, 0.70, 0.70
+            sphere.scale.x, sphere.scale.y, sphere.scale.z = 0.30, 0.30, 0.30
             sphere.color = ColorRGBA(r=0.0, g=1.0, b=0.0, a=1.0) # Verde
             marker_array.markers.append(sphere)
             idx += 1
@@ -95,7 +95,7 @@ class GraphBuilder(Node):
             text.pose.orientation.w = 1.0
             text.scale.z = 0.3
             text.text = node_id
-            text.color = ColorRGBA(r=1.0, g=1.0, b=1.0, a=1.0) # Bianco
+            text.color = ColorRGBA(r=0.0, g=0.0, b=0.0, a=1.0) # Nero
             marker_array.markers.append(text)
             idx += 1
 
