@@ -84,4 +84,4 @@ Prima di eseguire i comandi, assicurarsi che i servizi del TurtleBot4 siano atti
   - **`src/behavioral_trees_pkg/`**: Core del progetto. Contiene il codice Python dell'albero comportamentale (`main_tree.py`), i sottonodi (`trees/`, `actions/`, `exploration/`), la logica di percezione visiva (`vision/`) e i file di configurazione (`configs/`).
   - **`src/map/`**: File della mappa utilizzata dal sistema di navigazione (`diem_map.yaml`).
 - **`comandi_turtlebot.txt`**: Elenco sintetico di comandi base per l'operatività del TurtleBot4.
-- **`requirements.txt`**: Istruzioni su come inizializzare `rosdep` e installare le dipendenze di ROS necessarie.
+- **`requirements.txt`**: Istruzioni su come inizializzare `rosdep` e installare le dipendenze di ROS necessarie. 
